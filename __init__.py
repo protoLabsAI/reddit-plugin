@@ -10,26 +10,20 @@ log = logging.getLogger(__name__)
 def register(registry):
     """Wire Reddit tools, view, and skill into the agent."""
 
-    # ── Config + secrets ────────────────────────────────────────
+    # protoAgent merges the keys this plugin declares under `secrets:` into its own
+    # config section, so credentials arrive here like any other setting.
     cfg = registry.config or {}
-    secrets: dict = {}
-    try:
-        host_cfg = registry.host.config()
-        secrets = host_cfg.get("secrets", {})
-    except Exception:
-        pass
-
-    client_id = secrets.get("reddit_client_id", "")
-    client_secret = secrets.get("reddit_client_secret", "")
-    username = secrets.get("reddit_username", "")
-    password = secrets.get("reddit_password", "")
+    client_id = cfg.get("reddit_client_id") or ""
+    client_secret = cfg.get("reddit_client_secret") or ""
+    username = cfg.get("reddit_username") or ""
+    password = cfg.get("reddit_password") or ""
 
     # ── Auth + API client (lazy — constructed only when secrets present) ──
     api = None
     if all([client_id, client_secret, username, password]):
         try:
-            from .auth import RedditAuth
             from .api import RedditAPI
+            from .auth import RedditAuth
 
             auth = RedditAuth(client_id, client_secret, username, password)
             api = RedditAPI(auth)
@@ -50,7 +44,7 @@ def register(registry):
     else:
         log.warning(
             "Reddit plugin: no credentials configured — tools disabled. "
-            "Set credentials in Settings \u25b8 Reddit."
+            "Set credentials in Settings \u25b8 Plugins \u25b8 Reddit."
         )
 
     # ── Console view ────────────────────────────────────────────

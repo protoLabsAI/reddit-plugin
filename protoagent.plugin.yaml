@@ -1,6 +1,6 @@
 id: reddit
 name: Reddit
-version: 0.1.0
+version: 0.1.1
 description: >-
   Reddit integration — subreddit feed view + tools to read and interact with Reddit as the user.
 enabled: false

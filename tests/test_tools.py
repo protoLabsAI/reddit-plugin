@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-import json
+import sys
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 
-import sys
-from pathlib import Path
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import make_tools, _format_post, _format_comment  # noqa: E402
+from tools import _format_comment, _format_post, make_tools  # noqa: E402
 
 
 @pytest.fixture
@@ -154,7 +152,7 @@ class TestReadTools:
     def test_reddit_feed_uses_config_defaults(self, tools, mock_api, config):
         mock_api.get.return_value = {"data": {"children": []}}
         tool = next(t for t in tools if t.name == "reddit_feed")
-        result = tool.invoke({})
+        tool.invoke({})
         # Should have called with combined subreddits
         call_args = mock_api.get.call_args
         assert "LocalLLaMA+langchain+claudeai" in call_args[0][0]
@@ -162,7 +160,7 @@ class TestReadTools:
     def test_reddit_feed_specific_sub(self, tools, mock_api):
         mock_api.get.return_value = {"data": {"children": []}}
         tool = next(t for t in tools if t.name == "reddit_feed")
-        result = tool.invoke({"subreddit": "python", "sort": "new"})
+        tool.invoke({"subreddit": "python", "sort": "new"})
         call_args = mock_api.get.call_args
         assert "/r/python/new" in call_args[0][0]
 

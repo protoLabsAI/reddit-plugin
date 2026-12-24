@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-
-import sys
-from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -58,7 +57,7 @@ class TestPageRoute:
         """Rule 1/3: page derives base from location.pathname.split('/plugins/')."""
         resp = client.get("/plugins/reddit/feed")
         html = resp.text
-        assert "split('/plugins/')" in html or "split(\"/plugins/\")" in html
+        assert "split('/plugins/')" in html or 'split("/plugins/")' in html
 
     def test_four_rules_ds_kit_css(self, client):
         """Rule 4: page links the DS kit CSS."""

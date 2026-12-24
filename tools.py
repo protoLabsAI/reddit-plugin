@@ -50,9 +50,7 @@ def _format_comment(c: dict, depth: int = 0) -> dict:
     replies = d.get("replies")
     if isinstance(replies, dict):
         children = replies.get("data", {}).get("children", [])
-        result["replies"] = [
-            _format_comment(ch, depth + 1) for ch in children if ch.get("kind") == "t1"
-        ]
+        result["replies"] = [_format_comment(ch, depth + 1) for ch in children if ch.get("kind") == "t1"]
     return result
 
 
@@ -109,9 +107,7 @@ def make_tools(api, config: dict) -> list:
                     result["post"] = _format_post(post_children[0])
             if isinstance(data, list) and len(data) >= 2:
                 comments = data[1].get("data", {}).get("children", [])
-                result["comments"] = [
-                    _format_comment(c) for c in comments if c.get("kind") == "t1"
-                ]
+                result["comments"] = [_format_comment(c) for c in comments if c.get("kind") == "t1"]
             return json.dumps(result, indent=2)
         except Exception as e:
             return f"Error fetching Reddit post: {e}"
