@@ -37,6 +37,33 @@ def test_no_tools_without_secrets(plugin, registry):
     assert len(registry.tools) == 0
 
 
+CREDS = {
+    "reddit_client_id": "id",
+    "reddit_client_secret": "secret",
+    "reddit_username": "someone",
+    "reddit_password": "pw",
+}
+
+
+def test_all_tools_register_once_credentials_are_set(plugin):
+    """protoAgent hands a plugin its secrets in its own config section. Reading them
+    anywhere else left every tool missing, whatever you entered in Settings."""
+    from _plugin_testkit import FakeRegistry
+
+    registry = FakeRegistry(dict(CREDS))
+    plugin.register(registry)
+    assert len(registry.tools) == 15
+
+
+def test_one_missing_credential_keeps_the_tools_off(plugin):
+    from _plugin_testkit import FakeRegistry
+
+    for key in CREDS:
+        registry = FakeRegistry({**CREDS, key: ""})
+        plugin.register(registry)
+        assert registry.tools == [], key
+
+
 def test_module_imports():
     """Key modules are importable host-free."""
     import importlib

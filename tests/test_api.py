@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-
-import sys
-from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -81,9 +80,7 @@ class TestRedditAPI:
 
     @patch("requests.request")
     def test_rate_limit_headers_tracked(self, mock_req, api):
-        mock_req.return_value = _mock_response(
-            headers={"x-ratelimit-remaining": "95.0", "x-ratelimit-reset": "300"}
-        )
+        mock_req.return_value = _mock_response(headers={"x-ratelimit-remaining": "95.0", "x-ratelimit-reset": "300"})
         api.get("/test")
         assert api._rate_remaining == 95.0
         assert api._rate_reset == 300.0

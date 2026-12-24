@@ -18,37 +18,53 @@ A protoAgent plugin that integrates Reddit — giving your agent tools to read a
 4. Fill in a name (e.g. "protoAgent") and set redirect URI to `http://localhost:8080`
 5. Note your **client ID** (string under the app name) and **client secret**
 
-### 2. Configure Secrets
+### 2. Install and turn it on
 
-Add to your `secrets.yaml`:
+From a protoAgent checkout:
 
-```yaml
-reddit_client_id: "your_client_id"
-reddit_client_secret: "your_client_secret"
-reddit_username: "your_reddit_username"
-reddit_password: "your_reddit_password"
+```bash
+python -m server plugin install https://github.com/protoLabsAI/reddit-plugin
 ```
 
-### 3. Configure Subreddits
+Or paste that URL into **Settings ▸ Plugins** in the console. Then turn on **Reddit** in
+**Settings ▸ Plugins ▸ Installed**. It needs protoAgent 0.70.0 or later.
 
-In your agent config (`config.yaml`):
+### 3. Add your Reddit login
+
+Open **Settings ▸ Plugins ▸ Reddit** and fill in the client ID, client secret, username and
+password. The tools appear once all four are set.
+
+To edit files instead, put them under `reddit:` in `secrets.yaml`:
 
 ```yaml
 reddit:
-  subreddits:
-    - LocalLLaMA
-    - langchain
-    - claudeai
-  default_sort: hot
-  posts_per_page: 25
-  time_filter: day
+  reddit_client_id: "your_client_id"
+  reddit_client_secret: "your_client_secret"
+  reddit_username: "your_reddit_username"
+  reddit_password: "your_reddit_password"
 ```
 
-### 4. Install & Enable
+### 4. Try it
 
-```
-plugin install <repo-url>
-```
+Ask your agent: "What's popular on r/LocalLLaMA today?" Or open the **Reddit** view.
+
+## Settings
+
+These are under **Settings ▸ Plugins ▸ Reddit**, or `reddit:` in `langgraph-config.yaml`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `subreddits` | `LocalLLaMA`, `langchain`, `claudeai` | The tabs in the Reddit view |
+| `default_sort` | `hot` | `hot`, `new`, `top`, `rising` or `controversial` |
+| `posts_per_page` | `25` | Posts loaded at a time |
+| `time_filter` | `day` | The period for `top` and `controversial` |
+
+## Before you connect your main account
+
+**The agent can post as you without asking.** Comments, posts, private messages, votes and
+subscriptions happen as soon as it calls the tool; there is no approval step and no undo here.
+Use a separate Reddit account, or turn off the write tools you don't want in
+**Settings ▸ Tools**.
 
 ## Tools
 
@@ -93,7 +109,6 @@ ruff format --check .
 
 - Uses Reddit's official OAuth2 API (free tier, ~100 req/min)
 - **2FA limitation**: If you have 2FA on your Reddit account, the password grant won't work. Use a dedicated bot account or an app-specific password.
-- Write tools require explicit content — the agent won't auto-generate posts or comments without you seeing them.
 
 ## License
 

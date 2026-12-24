@@ -46,7 +46,7 @@ def make_routers(api, config: dict, host=None):
         """Return subreddit feed posts as JSON (paginated)."""
         if not api:
             return JSONResponse(
-                {"error": "Reddit not configured — set credentials in Settings \u25b8 Reddit."},
+                {"error": "Reddit not configured — set credentials in Settings \u25b8 Plugins \u25b8 Reddit."},
                 status_code=503,
             )
         sub = subreddit or "+".join(config.get("subreddits", ["all"]))
